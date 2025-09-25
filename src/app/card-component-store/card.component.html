@@ -1,0 +1,18 @@
+
+@if(cardComponentStore.isLoading$| async) {
+  <div class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+}
+
+@for(card of (cardComponentStore.cards$ | async); track card.id) {
+
+  <app-card [card]="card"
+            (delete)="cardComponentStore.delete(card)"
+            (edit)="cardComponentStore.save($event)"
+  />
+}
+
+@if (cardComponentStore.hasMore$ | async) {
+  <button class="floating-button" (click)="cardComponentStore.loadMore()">Load More</button>
+}

@@ -1,0 +1,17 @@
+@if(cardSignalEntityStore.isLoading$| async) {
+  <div class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+}
+
+@for(card of cardSignalEntityStore.entities(); track card.id) {
+
+  <app-card [card]="card"
+            (delete)="cardSignalEntityStore.delete(card)"
+            (edit)="cardSignalEntityStore.save($event)"
+  />
+}
+
+@if (cardSignalEntityStore.hasMore()) {
+  <button class="floating-button" (click)="cardSignalEntityStore.loadMore()">Load More</button>
+}

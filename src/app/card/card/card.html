@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="card-header">
+    <h3>{{ card().ownerName }}</h3>
+    <span class="status" [ngClass]="card().status.toLowerCase()">
+      {{ card().status }}
+    </span>
+  </div>
+
+  <div class="card-body">
+    <p><strong>Limit:</strong> {{ card().limit | currency }}</p>
+    <p><strong>Expiration:</strong> {{ card().expirationDate | date: 'MM/yyyy' }}</p>
+  </div>
+
+  <div class="card-actions">
+    <button type="button" (click)="editModal(card())">Edit</button>
+    <button type="button" (click)="delete.emit(card())">Delete</button>
+  </div>
+</div>

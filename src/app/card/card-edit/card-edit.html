@@ -1,0 +1,34 @@
+<h2>Edit Card</h2>
+
+<form>
+  <label>
+    Owner:
+    <input [(ngModel)]="data.ownerName" name="ownerName" />
+  </label>
+  <br />
+
+  <label>
+    Limit:
+    <input type="number" [(ngModel)]="data.limit" name="limit" />
+  </label>
+  <br />
+
+  <label>
+    Status:
+    <select [(ngModel)]="data.status" name="status">
+      @for (s of statuses; track s) {
+        <option [value]="s">{{ s }}</option>
+      }
+    </select>
+  </label>
+  <br />
+
+  <label>
+    Expiration:
+    <span>{{data.expirationDate | date}}</span>
+  </label>
+  <br />
+
+  <button type="button" (click)="close()">Cancel</button>
+  <button type="button" (click)="save()">Save</button>
+</form>
